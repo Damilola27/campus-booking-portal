@@ -49,10 +49,15 @@ data "aws_iam_policy_document" "trust" {
       variable = "token.actions.githubusercontent.com:aud"
       values   = ["sts.amazonaws.com"]
     }
+    # Deploys are triggered from main, so only that branch in this repository may assume this role.
+    # Accept both GitHub's legacy and immutable repository subject formats.
     condition {
-      test     = "StringLike"
+      test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:Damilola27/campus-booking-portal:*", "repo:Damilola27@87952205/campus-booking-portal@1475517326:*"]
+      values   = [
+        "repo:Damilola27/campus-booking-portal:ref:refs/heads/main",
+        "repo:Damilola27@87952205/campus-booking-portal@1475517326:ref:refs/heads/main"
+      ]
     }
   }
 }

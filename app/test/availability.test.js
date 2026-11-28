@@ -8,6 +8,11 @@ test("availability requires params", async () => {
   assert.strictEqual(res.status, 400);
 });
 
+test("availability rejects impossible calendar dates", async () => {
+  const res = await request(app).get("/api/availability?resourceId=room-101&date=2026-02-31");
+  assert.strictEqual(res.status, 400);
+});
+
 test("availability returns slots", async () => {
   const res = await request(app).get("/api/availability?resourceId=room-101&date=2026-12-01");
   assert.strictEqual(res.status, 200);
