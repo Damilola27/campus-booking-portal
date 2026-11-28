@@ -3,8 +3,14 @@ const store = require("../store");
 
 router.get("/", (req, res) => {
   const { resourceId, date } = req.query;
-  if (!resourceId || !/^\d{4}-\d{2}-\d{2}$/.test(date || "")) {
-    return res.status(400).json({ error: "resourceId and date (YYYY-MM-DD) are required" });
+  const parsedDate = new Date(`${date}T00:00:00Z`);
+  const isValidDate =
+    /^\\d{4}-\\d{2}-\\d{2}$/.test(date || "") &&
+    !Number.isNaN(parsedDate.getTime()) &&
+    parsedDate.toISOString().slice(0, 10) === date;
+
+  if (!resourceId || !isValidDate) {
+    return res.status(400).json({ error: "resourceId and a valid date (YYYY-MM-DD) are required" });
   }
   const slotMinutes = req.app.get("slotMinutes");
   const slots = [];
