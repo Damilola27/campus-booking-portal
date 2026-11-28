@@ -52,7 +52,7 @@ data "aws_iam_policy_document" "trust" {
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:Damilola27/campus-booking-portal:*"]
+      values   = ["repo:Damilola27/campus-booking-portal:*", "repo:Damilola27@87952205/campus-booking-portal@1475517326:*"]
     }
   }
 }
