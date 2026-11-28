@@ -5,7 +5,7 @@ resource "aws_s3_bucket" "artifacts" {
 
 data "aws_elastic_beanstalk_solution_stack" "node" {
   most_recent = true
-  name_regex  = "^64bit Amazon Linux 2023 (.*) running Node.js 20(.*)$"
+  name_regex  = "^64bit Amazon Linux 2023 (.*) running Node.js (.*)$"
 }
 
 resource "aws_elastic_beanstalk_application" "app" {
