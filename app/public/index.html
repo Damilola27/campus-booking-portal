@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Campus Booking</title></head>
+<body>
+  <h1>Book a room or equipment</h1>
+  <form id="f">
+    <input id="name" placeholder="Your name" required>
+    <select id="resource">
+      <option value="room-101">Study Room 101</option>
+      <option value="room-102">Study Room 102</option>
+      <option value="projector-1">Projector</option>
+      <option value="laptop-1">Laptop</option>
+    </select>
+    <input id="slot" type="datetime-local" required>
+    <button>Book</button>
+  </form>
+  <p id="msg"></p>
+  <script>
+    document.getElementById("f").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const res = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: document.getElementById("name").value,
+          resourceId: document.getElementById("resource").value,
+          slotStart: document.getElementById("slot").value
+        })
+      });
+      const data = await res.json();
+      document.getElementById("msg").textContent = res.status === 201 ? "Booked!" : data.error;
+    });
+  </script>
+</body>
+</html>
