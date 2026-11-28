@@ -5,7 +5,7 @@ router.get("/", (req, res) => {
   const { resourceId, date } = req.query;
   const parsedDate = new Date(`${date}T00:00:00Z`);
   const isValidDate =
-    /^\\d{4}-\\d{2}-\\d{2}$/.test(date || "") &&
+    /^\d{4}-\d{2}-\d{2}$/.test(date || "") &&
     !Number.isNaN(parsedDate.getTime()) &&
     parsedDate.toISOString().slice(0, 10) === date;
 
