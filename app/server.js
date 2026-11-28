@@ -6,8 +6,8 @@ const app = express();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
-// Length of one bookable slot
-const SLOT_MINUTES = 60;
+
+const SLOT_MINUTES = 30;
 
 app.set("slotMinutes", SLOT_MINUTES);
 
