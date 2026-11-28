@@ -1,7 +1,7 @@
 # One-time bootstrap: creates the Terraform state bucket and the GitHub OIDC deploy role.
 # Applied manually once, because the pipeline needs these to exist before it can run.
 provider "aws" {
-  region = "eu-west-1"
+  region = "eu-north-1"
 }
 
 resource "aws_s3_bucket" "tfstate" {

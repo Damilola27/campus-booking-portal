@@ -13,7 +13,7 @@ terraform {
   backend "s3" {
     bucket       = "campus-booking-tfstate-dam123"
     key          = "prod/terraform.tfstate"
-    region       = "eu-west-1"
+    region       = "eu-north-1"
     use_lockfile = true
   }
 }
